@@ -100,7 +100,11 @@ const linhasDe = (arquivo) =>
 
 async function baixar(url) {
   const r = await fetch(url, { headers: { "User-Agent": "Sentinela-montador" } });
-  if (!r.ok) throw new Error(`HTTP ${r.status} em ${url.replace(/exports\/[^/]+/, "exports/<chave>")}`);
+  if (!r.ok) {
+    // Mostra o começo da resposta (sem a chave), para saber se é a abuse.ch ou um bloqueio no caminho.
+    const corpo = (await r.text()).replace(/\s+/g, " ").slice(0, 300);
+    throw new Error(`HTTP ${r.status} em ${url.replace(/exports\/[^/]+/, "exports/<chave>")}: ${corpo}`);
+  }
   const bytes = Buffer.from(await r.arrayBuffer());
   // a abuse.ch pode mandar .zip em algumas exportações; aqui usamos as que vêm em texto
   return bytes.toString("utf8");
