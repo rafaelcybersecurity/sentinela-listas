@@ -1,0 +1,45 @@
+# Monta as listas de proteção a cada 6 horas e publica no GitHub Pages.
+# Antes de usar: criar o segredo ABUSECH_AUTH_KEY (Settings > Secrets and variables > Actions)
+# e ligar o Pages com a origem "GitHub Actions". O endereço publicado vai em LISTAS_URL (app/build.gradle.kts).
+name: Listas de proteção
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: listas
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # As assinaturas se acumulam: começa pela versão publicada da última vez (se houver).
+      - name: Baixar a versão anterior
+        continue-on-error: true
+        run: |
+          mkdir -p publicar
+          curl -sf "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/assinaturas.txt" -o publicar/assinaturas.txt || true
+      - name: Testes do montador
+        run: node --test ferramentas/*.test.mjs
+      - name: Montar listas
+        env:
+          ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
+        run: node ferramentas/montar-listas.mjs publicar
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publicar
+      - uses: actions/deploy-pages@v4

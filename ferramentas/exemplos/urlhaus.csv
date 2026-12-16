@@ -1,0 +1,9 @@
+################################################################
+# DADOS DE EXEMPLO PARA TESTE (inventados; nenhum site real)   #
+################################################################
+# id,dateadded,url,url_status,last_online,threat,tags,urlhaus_link,reporter
+"1","2026-12-14 10:00:00","https://baixar-atualizacao.exemplo-golpe.test/app.apk","online","2026-12-14 10:00:00","malware_download","apk","https://urlhaus.abuse.ch/url/1/","teste"
+"2","2026-12-14 10:00:00","http://203.0.113.7/a.apk","online","","malware_download","apk","https://urlhaus.abuse.ch/url/2/","teste"
+"3","2026-12-14 10:00:00","https://raw.githubusercontent.com/alguem/repo/main/x.apk","online","","malware_download","apk","https://urlhaus.abuse.ch/url/3/","teste"
+"4","2026-12-14 10:00:00","https://github.com/alguem/repo/releases/x.apk","offline","","malware_download","apk","https://urlhaus.abuse.ch/url/4/","teste"
+"5","2026-12-14 10:00:00","http://outro-golpe.exemplo.test:8080/painel","online","","malware_download","","https://urlhaus.abuse.ch/url/5/","teste"

@@ -1,0 +1,1 @@
+# Vírus de Android cadastrados à mão: "sha256 nome", um por linha.
