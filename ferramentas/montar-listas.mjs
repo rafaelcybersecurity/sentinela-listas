@@ -108,7 +108,8 @@ async function baixar(url) {
 
 async function fonte(variavelArquivo, url) {
   if (process.env[variavelArquivo]) return readFileSync(process.env[variavelArquivo], "utf8");
-  const chave = process.env.ABUSECH_AUTH_KEY;
+  // trim: um espaço ou quebra de linha colados junto com a chave dão "403" na abuse.ch
+  const chave = (process.env.ABUSECH_AUTH_KEY || "").trim();
   if (!chave) throw new Error(`Falta ABUSECH_AUTH_KEY (ou ${variavelArquivo} para testar com arquivo local).`);
   return baixar(url.replace("<chave>", encodeURIComponent(chave)));
 }
